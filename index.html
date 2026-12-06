@@ -1,0 +1,675 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173B32">
+
+  <title>Wanderson Financeiro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+  rel="stylesheet"
+>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-card">
+
+      <a class="brand" href="#">
+        <span class="brand-mark">W.</span>
+        <span class="brand-name">
+          <strong>Wanderson</strong>
+          <small>FINANCEIRO</small>
+        </span>
+      </a>
+
+      <div class="auth-heading">
+        <span class="eyebrow">ACESSO AO SISTEMA</span>
+        <h1 id="authTitle">Bem-vindo de volta</h1>
+        <p id="authDescription">Entre na sua conta para continuar.</p>
+      </div>
+
+      <form id="authForm">
+
+        <div class="field" id="nameGroup" hidden>
+          <label for="authName">Nome</label>
+          <input
+            id="authName"
+            type="text"
+            autocomplete="name"
+            placeholder="Seu nome"
+          >
+        </div>
+
+        <div class="field">
+          <label for="authEmail">E-mail</label>
+          <input
+            id="authEmail"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="seu@email.com"
+          >
+        </div>
+
+        <div class="field">
+          <label for="authPassword">Senha</label>
+          <input
+            id="authPassword"
+            type="password"
+            required
+            minlength="6"
+            autocomplete="current-password"
+            placeholder="Mínimo de 6 caracteres"
+          >
+        </div>
+
+        <p class="auth-error" id="authError" role="alert"></p>
+
+        <button class="btn btn-primary full" id="authSubmit" type="submit">
+          Entrar
+        </button>
+
+      </form>
+
+      <button class="text-button" id="forgotPassword" type="button">
+        Esqueci minha senha
+      </button>
+
+      <div class="auth-switch">
+        <span id="authSwitchText">Ainda não tem uma conta?</span>
+        <button class="text-button" id="toggleAuth" type="button">
+          Criar conta
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SISTEMA PRINCIPAL -->
+  <div class="app-shell" id="appShell" hidden>
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar" id="sidebar">
+
+      <a class="brand sidebar-brand" href="#">
+        <span class="brand-mark">W.</span>
+        <span class="brand-name">
+          <strong>Wanderson</strong>
+          <small>FINANCEIRO</small>
+        </span>
+      </a>
+
+      <div class="side-label">MENU</div>
+
+      <nav class="side-nav">
+
+        <button class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">⌂</span>
+          Início
+        </button>
+
+        <button class="nav-item" data-page="calculator">
+          <span class="nav-icon">＋</span>
+          Calculadora
+        </button>
+
+        <button class="nav-item" data-page="loans">
+          <span class="nav-icon">▤</span>
+          Empréstimos
+        </button>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <div class="user-mini">
+          <div class="avatar" id="userAvatar">W</div>
+
+          <div class="user-mini-text">
+            <strong id="userName">Minha conta</strong>
+            <small id="userEmail"></small>
+          </div>
+        </div>
+
+        <button class="nav-item logout" id="btnSair">
+          <span class="nav-icon">↪</span>
+          Sair da conta
+        </button>
+
+      </div>
+    </aside>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="main-area">
+
+      <header class="topbar">
+
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">
+          ☰
+        </button>
+
+        <div>
+          <span class="topbar-kicker">WANDERSON FINANCEIRO</span>
+          <strong id="topbarTitle">Início</strong>
+        </div>
+
+        <div class="topbar-date" id="todayLabel"></div>
+
+      </header>
+
+
+      <!-- INÍCIO -->
+      <section class="page active" id="page-dashboard">
+
+        <div class="page-heading">
+
+          <div>
+            <span class="eyebrow">RESUMO DOS SEUS EMPRÉSTIMOS</span>
+            <h1>Início</h1>
+            <p>Acompanhe o que foi emprestado e o que já voltou.</p>
+          </div>
+
+          <button class="btn btn-primary" data-go="loans">
+            + Novo empréstimo
+          </button>
+
+        </div>
+
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <span class="stat-label">Total emprestado</span>
+            <strong class="stat-value" id="statLent">R$ 0,00</strong>
+            <span class="stat-foot">Valor principal cadastrado</span>
+            <span class="stat-mark">↗</span>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Já recebido</span>
+            <strong class="stat-value" id="statReceived">R$ 0,00</strong>
+            <span class="stat-foot">Parcelas marcadas como pagas</span>
+            <span class="stat-mark positive">✓</span>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Falta receber</span>
+            <strong class="stat-value" id="statPending">R$ 0,00</strong>
+            <span class="stat-foot">Parcelas em aberto</span>
+            <span class="stat-mark">◷</span>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">Empréstimos ativos</span>
+            <strong class="stat-value" id="statActive">0</strong>
+            <span class="stat-foot">Com parcelas pendentes</span>
+            <span class="stat-mark">▤</span>
+          </article>
+
+        </div>
+
+        <article class="panel recent-panel">
+
+          <div class="panel-heading">
+            <div>
+              <h2>Próximos vencimentos</h2>
+              <p>Parcelas que precisam de acompanhamento</p>
+            </div>
+
+            <button class="text-button" data-go="loans">
+              Ver empréstimos
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Vencimento</th>
+                  <th>Parcela</th>
+                  <th>Situação</th>
+                </tr>
+              </thead>
+
+              <tbody id="upcomingRows">
+                <tr>
+                  <td colspan="4" class="empty-cell">
+                    Nenhum vencimento cadastrado.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </article>
+
+      </section>
+
+
+      <!-- CALCULADORA -->
+      <section class="page" id="page-calculator">
+
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">SIMULAÇÃO RÁPIDA</span>
+            <h1>Calculadora</h1>
+            <p>Simule financiamentos pelo sistema de prestações fixas (Tabela Price).</p>
+          </div>
+        </div>
+
+        <article class="panel calculator-panel">
+
+          <div class="panel-heading">
+            <div>
+              <h2>Calcular empréstimo</h2>
+              <p>Informe três valores para descobrir automaticamente o quarto.</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+
+            <div class="field">
+              <label for="meses">Nº. de meses</label>
+              <input
+                type="number"
+                id="meses"
+                min="1"
+                step="1"
+                placeholder="Ex.: 24"
+              >
+            </div>
+
+            <div class="field">
+              <label for="taxa">Taxa de juros mensal</label>
+
+              <div class="input-suffix">
+                <input
+                  type="number"
+                  id="taxa"
+                  min="0"
+                  step="any"
+                  placeholder="Ex.: 2"
+                >
+                <span>%</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="prestacao">
+                Valor da prestação
+                <small>
+                  (Considera-se que a 1a. prestação não seja no ato)
+                </small>
+              </label>
+
+              <input
+                type="number"
+                id="prestacao"
+                min="0"
+                step="any"
+                placeholder="Ex.: 500"
+              >
+            </div>
+
+            <div class="field">
+              <label for="valor">
+                Valor financiado
+                <small>
+                  (O valor financiado não inclui o valor da entrada)
+                </small>
+              </label>
+
+              <input
+                type="number"
+                id="valor"
+                min="0"
+                step="any"
+                placeholder="Ex.: 10.000"
+              >
+            </div>
+
+          </div>
+
+          <div class="button-row">
+
+            <button class="btn btn-primary" id="btnCalculate" type="button">
+              Calcular
+            </button>
+
+            <button class="btn btn-outline" id="btnClearCalc" type="button">
+              Limpar
+            </button>
+
+          </div>
+
+          <p class="inline-error" id="calcError" role="alert"></p>
+
+
+          <!-- RESULTADO -->
+          <div class="result-card" id="calcResult" hidden>
+
+            <div class="result-top">
+              <span>RESULTADO DA SIMULAÇÃO</span>
+              <span class="result-status">Cálculo concluído</span>
+            </div>
+
+            <div class="result-details">
+
+              <div>
+                <span>Valor de cada parcela</span>
+                <strong id="calcInstallment">R$ 0,00</strong>
+              </div>
+
+              <div>
+                <span>Total a receber</span>
+                <strong id="calcTotal">R$ 0,00</strong>
+              </div>
+
+              <div>
+                <span>Total de juros</span>
+                <strong id="calcInterest">R$ 0,00</strong>
+              </div>
+
+              <div>
+                <span>Método</span>
+                <strong id="calcMethodLabel">Price</strong>
+              </div>
+
+            </div>
+
+            <!-- CADASTRO A PARTIR DA CALCULADORA -->
+            <div class="simulation-save-area">
+
+              <div class="field">
+                <label for="calcLoanPerson">Nome da pessoa</label>
+                <input
+                  id="calcLoanPerson"
+                  type="text"
+                  maxlength="100"
+                  placeholder="Nome completo"
+                >
+              </div>
+
+              <div class="field">
+                <label for="calcLoanFirstDue">Primeiro vencimento</label>
+                <input
+                  id="calcLoanFirstDue"
+                  type="date"
+                >
+              </div>
+
+              <div class="button-row">
+
+                <button
+                  class="btn btn-primary"
+                  id="btnRegisterCalculatedLoan"
+                  type="button"
+                >
+                  Cadastrar como empréstimo
+                </button>
+
+                <button
+                  class="btn btn-outline"
+                  id="btnPrintCalculation"
+                  type="button"
+                >
+                  Imprimir resumo
+                </button>
+
+              </div>
+
+              <p
+                id="calculatedLoanMessage"
+                class="inline-error"
+                role="status"
+              ></p>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      </section>
+
+
+      <!-- EMPRÉSTIMOS -->
+      <section class="page" id="page-loans">
+
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">CONTROLE DE CRÉDITO</span>
+            <h1>Empréstimos</h1>
+            <p>Cadastre, consulte e acompanhe seus empréstimos.</p>
+          </div>
+        </div>
+
+
+        <!-- CADASTRO MANUAL -->
+        <article class="panel manual-loan-panel">
+
+          <div class="panel-heading">
+            <div>
+              <h2>Novo empréstimo</h2>
+              <p>Preencha os dados para cadastrar um empréstimo manualmente.</p>
+            </div>
+          </div>
+
+          <form id="loanForm">
+
+            <div class="field-grid">
+
+              <div class="field">
+                <label for="loanPerson">Nome da pessoa</label>
+                <input
+                  id="loanPerson"
+                  type="text"
+                  required
+                  maxlength="100"
+                  placeholder="Nome completo"
+                >
+              </div>
+
+              <div class="field">
+                <label for="loanPrincipal">Valor emprestado</label>
+                <input
+                  id="loanPrincipal"
+                  type="number"
+                  min="0.01"
+                  step="any"
+                  required
+                  placeholder="Ex.: 1000"
+                >
+              </div>
+
+              <div class="field">
+                <label for="loanRate">Taxa de juros mensal (%)</label>
+                <input
+                  id="loanRate"
+                  type="number"
+                  min="0"
+                  step="any"
+                  required
+                  placeholder="Ex.: 2"
+                >
+              </div>
+
+              <div class="field">
+                <label for="loanCount">Número de parcelas</label>
+                <input
+                  id="loanCount"
+                  type="number"
+                  min="1"
+                  step="1"
+                  required
+                  placeholder="Ex.: 12"
+                >
+              </div>
+
+              <div class="field">
+                <label for="loanFirstDue">Primeiro vencimento</label>
+                <input
+                  id="loanFirstDue"
+                  type="date"
+                  required
+                >
+              </div>
+
+              <div class="field">
+                <label for="loanMethod">Método de cálculo</label>
+                <select id="loanMethod">
+                  <option value="price">Tabela Price</option>
+                </select>
+              </div>
+
+            </div>
+
+            <div class="field">
+              <label for="loanNotes">Observações (opcional)</label>
+              <textarea
+                id="loanNotes"
+                rows="3"
+                placeholder="Informações adicionais sobre o empréstimo"
+              ></textarea>
+            </div>
+
+            <div class="loan-preview" id="loanPreview" hidden>
+              <span>Valor estimado de cada parcela</span>
+              <strong id="loanPreviewInstallment">R$ 0,00</strong>
+              <small id="loanPreviewTotal"></small>
+            </div>
+
+            <p class="inline-error" id="loanError" role="alert"></p>
+
+            <button
+              class="btn btn-primary full"
+              id="saveLoan"
+              type="submit"
+            >
+              Cadastrar empréstimo
+            </button>
+
+          </form>
+
+        </article>
+
+
+        <!-- LISTA DE EMPRÉSTIMOS -->
+        <article class="panel transaction-list">
+
+          <div class="panel-heading">
+            <div>
+              <h2>Empréstimos cadastrados</h2>
+              <p>Abra um registro para acompanhar as parcelas.</p>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <input
+              id="loanSearch"
+              type="search"
+              placeholder="Buscar pelo nome..."
+            >
+          </div>
+
+          <div id="loanList" class="loan-list">
+            <div class="empty-state">
+              Nenhum empréstimo cadastrado.
+            </div>
+          </div>
+
+        </article>
+
+      </section>
+
+
+      <!-- RODAPÉ -->
+      <footer class="app-footer">
+        <span>WANDERSON FINANCEIRO</span>
+        <span>Controle de empréstimos e recebimentos</span>
+      </footer>
+
+    </main>
+
+  </div>
+
+
+  <!-- FOLHA DE IMPRESSÃO -->
+  <section id="folha-impressao">
+
+    <header class="document-header">
+
+      <div class="document-brand">
+        <span class="document-mark">W.</span>
+
+        <div>
+          <strong>WANDERSON</strong>
+          <small>FINANCEIRO</small>
+        </div>
+      </div>
+
+      <div class="document-type">
+        <strong>RESUMO DO EMPRÉSTIMO</strong>
+        <span id="print-date"></span>
+      </div>
+
+    </header>
+
+    <div class="document-title">
+      <span>REGISTRO DA OPERAÇÃO</span>
+      <h1 id="print-title">Empréstimo</h1>
+    </div>
+
+    <div class="document-data">
+
+      <div class="document-row">
+        <span>Nome</span>
+        <strong id="print-person">-</strong>
+      </div>
+
+      <div class="document-row">
+        <span>Valor emprestado</span>
+        <strong id="print-principal">-</strong>
+      </div>
+
+      <div class="document-row">
+        <span>Parcelas</span>
+        <strong id="print-count">-</strong>
+      </div>
+
+      <div class="document-row">
+        <span>Valor por parcela</span>
+        <strong id="print-installment">-</strong>
+      </div>
+
+
+    </div>
+
+    <footer class="document-footer">
+      <strong>WANDERSON FINANCEIRO</strong>
+      <span>
+        Resumo para conferência. Consulte o contrato e os comprovantes de pagamento.
+      </span>
+    </footer>
+
+  </section>
+
+
+  <!-- JAVASCRIPT -->
+  <script type="module" src="script.js"></script>
+
+</body>
+</html>

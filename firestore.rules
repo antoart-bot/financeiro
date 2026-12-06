@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Cada usuário acessa somente os próprios dados.
+    // A regra mantém compatibilidade com as coleções antigas e libera
+    // a nova coleção emprestimos e seus documentos.
+    match /usuarios/{userId}/{document=**} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == userId;
+    }
+  }
+}
